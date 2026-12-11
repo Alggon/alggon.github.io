@@ -17,3 +17,16 @@ function createResume() {
 }
 
 createResume();
+
+const burgerBtn = document.querySelector('.burgerBtn');
+const mainMenu = document.querySelector('#mainMenu');
+
+burgerBtn.addEventListener('click', () => {
+    // Alterne la classe .open pour l'animation et l'affichage
+    const isOpen = burgerBtn.classList.toggle('open');
+    mainMenu.classList.toggle('open');
+
+    // Met à jour les attributs d'accessibilité
+    burgerBtn.setAttribute('aria-expanded', isOpen);
+    mainMenu.setAttribute('aria-hidden', !isOpen);
+});
